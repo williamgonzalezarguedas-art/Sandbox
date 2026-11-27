@@ -44,5 +44,52 @@ namespace Clase3.Controllers
             vista.MostrarLibrosDisponibles(libros);
         }
 
+        /// <summary>
+        /// Presta un libro buscando por su título.
+        /// </summary>
+        /// <param name="titulo">Título del libro que se desea prestar.</param>
+        public void PrestarLibro(string titulo)
+        {
+            Libro? libro = BuscarLibro(titulo);
+
+            if (libro is null)
+            {
+                vista.MostrarMensaje($"No se encontró el libro '{titulo}'.");
+                return;
+            }
+
+            libro.Prestar();
+        }
+
+        /// <summary>
+        /// Devuelve un libro buscando por su título.
+        /// </summary>
+        /// <param name="titulo">Título del libro que se desea devolver.</param>
+        public void DevolverLibro(string titulo)
+        {
+            Libro? libro = BuscarLibro(titulo);
+
+            if (libro is null)
+            {
+                vista.MostrarMensaje($"No se encontró el libro '{titulo}'.");
+                return;
+            }
+
+            libro.Devolver();
+        }
+
+        private Libro? BuscarLibro(string titulo)
+        {
+            foreach (Libro libro in libros)
+            {
+                if (string.Equals(libro.Titulo, titulo, StringComparison.OrdinalIgnoreCase))
+                {
+                    return libro;
+                }
+            }
+
+            return null;
+        }
+
     }
 }
